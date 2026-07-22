@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Principal de Vídeos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section id="painel-principal" class="main-panel" aria-labelledby="main-panel-title">
+      <p class="eyebrow">Painel principal</p>
+      <h1 id="main-panel-title">Escolha onde quer entrar</h1>
+      <p>
+        Primeiro selecione uma área: abra a aba de reproduções para assistir em ordem
+        embaralhada ou entre na aba de filmes para conferir os vídeos encontrados.
+      </p>
+
+      <div class="mode-grid" role="tablist" aria-label="Áreas do painel principal">
+        <button id="open-player-tab" class="mode-card active" type="button" role="tab" aria-selected="true" aria-controls="reproducoes-panel">
+          <span>▶</span>
+          <strong>Aba de reproduções</strong>
+          <small>Player com botões para avançar, voltar e embaralhar.</small>
+        </button>
+        <button id="open-movies-tab" class="mode-card" type="button" role="tab" aria-selected="false" aria-controls="filmes-panel">
+          <span>▦</span>
+          <strong>Aba de filmes</strong>
+          <small>Catálogo dos vídeos carregados das pastas adicionadas.</small>
+        </button>
+      </div>
+    </section>
+
+    <section class="hero-panel" aria-labelledby="app-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Player local</p>
+        <h2 id="app-title">Painel de vídeos embaralhados</h2>
+        <p>
+          Adicione uma ou mais pastas com vídeos, embaralhe a lista quantas vezes quiser
+          e navegue para frente ou para trás seguindo exatamente a ordem sorteada.
+        </p>
+      </div>
+
+      <div class="folder-actions">
+        <label class="primary-button" for="folder-picker">Adicionar pasta</label>
+        <input id="folder-picker" type="file" webkitdirectory directory multiple accept="video/*">
+        <button id="shuffle-button" class="secondary-button" type="button">Embaralhar ordem</button>
+      </div>
+    </section>
+
+    <section id="reproducoes-panel" class="tab-panel active" role="tabpanel" aria-labelledby="open-player-tab">
+      <section class="player-layout" aria-label="Reprodutor e controles de navegação">
+        <div class="side-controls" aria-label="Controles de vídeo anterior e próximo">
+          <button id="previous-button" class="arrow-button" type="button" aria-label="Reproduzir vídeo anterior">▲</button>
+          <button id="next-button" class="arrow-button" type="button" aria-label="Reproduzir próximo vídeo">▼</button>
+        </div>
+
+        <div class="video-card">
+          <video id="video-player" controls autoplay playsinline></video>
+          <div id="empty-state" class="empty-state">
+            <strong>Nenhum vídeo carregado.</strong>
+            <span>Use o botão “Adicionar pasta” para escolher pastas do seu computador.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="playlist-panel" aria-labelledby="playlist-title">
+        <div class="playlist-header">
+          <h2 id="playlist-title">Ordem de reprodução</h2>
+          <p id="playlist-count">0 vídeos</p>
+        </div>
+        <ol id="playlist" class="playlist"></ol>
+      </section>
+    </section>
+
+    <section id="filmes-panel" class="tab-panel" role="tabpanel" aria-labelledby="open-movies-tab" hidden>
+      <section class="movies-panel" aria-labelledby="movies-title">
+        <div class="playlist-header">
+          <div>
+            <p class="eyebrow">Aba de filmes</p>
+            <h2 id="movies-title">Filmes encontrados nas pastas</h2>
+          </div>
+          <p id="movies-count">0 vídeos</p>
+        </div>
+        <div id="movies-grid" class="movies-grid"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
