@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel de Vídeos Embaralhados</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero-panel" aria-labelledby="app-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Player local</p>
+        <h1 id="app-title">Painel de vídeos embaralhados</h1>
+        <p>
+          Adicione uma ou mais pastas com vídeos, embaralhe a lista quantas vezes quiser
+          e navegue para frente ou para trás seguindo exatamente a ordem sorteada.
+        </p>
+      </div>
+
+      <div class="folder-actions">
+        <label class="primary-button" for="folder-picker">Adicionar pasta</label>
+        <input id="folder-picker" type="file" webkitdirectory directory multiple accept="video/*">
+        <button id="shuffle-button" class="secondary-button" type="button">Embaralhar ordem</button>
+      </div>
+    </section>
+
+    <section class="player-layout" aria-label="Reprodutor e controles de navegação">
+      <div class="side-controls" aria-label="Controles de vídeo anterior e próximo">
+        <button id="previous-button" class="arrow-button" type="button" aria-label="Reproduzir vídeo anterior">▲</button>
+        <button id="next-button" class="arrow-button" type="button" aria-label="Reproduzir próximo vídeo">▼</button>
+      </div>
+
+      <div class="video-card">
+        <video id="video-player" controls autoplay playsinline></video>
+        <div id="empty-state" class="empty-state">
+          <strong>Nenhum vídeo carregado.</strong>
+          <span>Use o botão “Adicionar pasta” para escolher pastas do seu computador.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="playlist-panel" aria-labelledby="playlist-title">
+      <div class="playlist-header">
+        <h2 id="playlist-title">Vídeos encontrados</h2>
+        <p id="playlist-count">0 vídeos</p>
+      </div>
+      <ol id="playlist" class="playlist"></ol>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
